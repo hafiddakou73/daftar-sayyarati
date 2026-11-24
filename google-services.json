@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1041042986133",
+    "project_id": "daftar-sayyarati",
+    "storage_bucket": "daftar-sayyarati.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1041042986133:android:bb99e70ad879c814ca779c",
+        "android_client_info": {
+          "package_name": "com.example.daftar_sayyarati"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTjsi2TWy7-kn-ss6_VSwzzss0IhWbpN4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
