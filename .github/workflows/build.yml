@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   # Pinned Flutter version. Change it to the version shown in your last successful build log.
@@ -2105,17 +2105,14 @@ jobs:
       - name: Verify APK
         run: ls -lh daftar_sayyarati/build/app/outputs/flutter-apk/app-release.apk
 
-      - name: Publish APK as a release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          APK="daftar_sayyarati/build/app/outputs/flutter-apk/app-release.apk"
-          test -s "$APK"
-          TAG="v${{ github.run_number }}"
-          gh release create "$TAG" "$APK#Daftar-Sayyarati.apk" \
-            --title "Daftar Sayyarati $TAG" \
-            --notes "Build ${{ github.run_number }} (APK)"
+      - name: Upload APK
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: daftar-sayyarati-apk
+          path: daftar_sayyarati/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 3
+          if-no-files-found: error
 
       - name: Remove signing files
         if: always()
