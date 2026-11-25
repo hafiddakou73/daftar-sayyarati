@@ -2097,6 +2097,7 @@ jobs:
 
           flutter analyze lib --no-fatal-infos --no-fatal-warnings
           flutter build apk --release \
+            --build-number=$((3000 + ${{ github.run_number }})) \
             --dart-define=PREMIUM_SECRET="$PREMIUM_SECRET" \
             --dart-define=CONTACT_PHONE="$CONTACT_PHONE" \
             --dart-define=INSTAGRAM_URL="$INSTAGRAM_URL" \
