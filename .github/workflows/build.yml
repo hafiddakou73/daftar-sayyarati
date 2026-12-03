@@ -2096,7 +2096,7 @@ jobs:
               )
 
           # Location permissions, used only when the user taps "Send my location".
-          for perm in ("ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "ACCESS_BACKGROUND_LOCATION"):
+          for perm in ("ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "ACCESS_BACKGROUND_LOCATION", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_LOCATION"):
               if "android.permission." + perm not in m:
                   m = m.replace(
                       '<application',
